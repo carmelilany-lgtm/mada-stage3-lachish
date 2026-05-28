@@ -415,70 +415,65 @@
                     </p>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-5 md:gap-6 mb-6 md:mb-8">
-                    <div class="glass-panel p-5 md:p-6 rounded-xl shadow-sm flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-lg md:text-xl font-bold mb-4 border-b border-gray-100 pb-2 text-mada-dark">מושגים במשמרות</h3>
-                            <div class="space-y-4">
-                                <div class="bg-indigo-50/50 p-3 rounded-lg border border-indigo-50">
-                                    <h4 class="font-bold text-indigo-800 text-base md:text-lg flex items-center gap-2"><span class="bg-white p-1 rounded shadow-sm text-sm">🎓</span> פרמדיק מתמחה</h4>
-                                    <p class="text-sm md:text-base text-gray-700 mt-2">פרמדיק שעושה תקופת התמחות עם פרמדיקים טיוטרים (חונכים), כדי לקבל הכשרה של ראש צוות (מדרג 2). הזדמנות מעולה ללמוד ממישהו קרוב לגילכם!</p>
-                                </div>
-                                <div class="bg-teal-50/50 p-3 rounded-lg border border-teal-50">
-                                    <h4 class="font-bold text-teal-800 text-base md:text-lg flex items-center gap-2"><span class="bg-white p-1 rounded shadow-sm text-sm">💻</span> פרמדיק מדרג 1</h4>
-                                    <p class="text-sm md:text-base text-gray-700 mt-2">אלו פרמדיקים שנמצאים בתקופת ההתמחות שבמהלכה קיבלו היתר לפעול כפרמדיקים במדרג 1 והם בעלי סמכויות כמפורט במסמך מטה.</p>
-                                    
-                                    <!-- Telemedicine PDF Direct Action -->
-                                    <a href="https://drive.google.com/file/d/19OLjkhhI03dDLkqk0tYwjEMHUbWiYzjq/view?usp=sharing" target="_blank" class="mt-3 inline-flex items-center gap-2 text-sm text-teal-700 hover:text-teal-900 font-bold transition-colors">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
-                                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                                        </svg>
-                                        פרוטוקול מדרג 1 (מסך מלא)
-                                    </a>
-                                    
-                                    <!-- Telemedicine Integrated Iframe Preview -->
-                                    <div class="w-full h-[250px] rounded-lg overflow-hidden border border-gray-200 shadow-inner bg-gray-50 mt-3">
-                                        <iframe src="https://drive.google.com/file/d/19OLjkhhI03dDLkqk0tYwjEMHUbWiYzjq/preview" class="w-full h-full border-0" allow="autoplay"></iframe>
-                                    </div>
-                                </div>
+                <div class="grid md:grid-cols-2 gap-5 md:gap-6 mb-6 md:mb-8 md:items-stretch">
+                    <div class="glass-panel p-5 md:p-6 rounded-xl shadow-sm flex flex-col h-full">
+                        <h3 class="text-lg md:text-xl font-bold mb-4 border-b border-gray-100 pb-2 text-mada-dark">מושגים במשמרות</h3>
+                        <div class="flex-1 space-y-4 min-h-0">
+                            <div class="bg-indigo-50/50 p-3 rounded-lg border border-indigo-50">
+                                <h4 class="font-bold text-indigo-800 text-base md:text-lg flex items-center gap-2"><span class="bg-white p-1 rounded shadow-sm text-sm">🎓</span> פרמדיק מתמחה</h4>
+                                <p class="text-sm md:text-base text-gray-700 mt-2">פרמדיק שעושה תקופת התמחות עם פרמדיקים טיוטרים (חונכים), כדי לקבל הכשרה של ראש צוות (מדרג 2). הזדמנות מעולה ללמוד ממישהו קרוב לגילכם!</p>
+                            </div>
+                            <div class="bg-teal-50/50 p-3 rounded-lg border border-teal-50">
+                                <h4 class="font-bold text-teal-800 text-base md:text-lg flex items-center gap-2"><span class="bg-white p-1 rounded shadow-sm text-sm">💻</span> פרמדיק מדרג 1</h4>
+                                <p class="text-sm md:text-base text-gray-700 mt-2">אלו פרמדיקים שנמצאים בתקופת ההתמחות שבמהלכה קיבלו היתר לפעול כפרמדיקים במדרג 1 והם בעלי סמכויות כמפורט במסמך מטה.</p>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-gray-100 flex-shrink-0">
+                            <a href="https://drive.google.com/file/d/19OLjkhhI03dDLkqk0tYwjEMHUbWiYzjq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-teal-700 hover:text-teal-900 font-bold transition-colors mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                </svg>
+                                פרוטוקול מדרג 1 (מסך מלא)
+                            </a>
+                            <div class="w-full h-[280px] md:h-[300px] rounded-lg overflow-hidden border border-gray-200 shadow-inner bg-gray-50">
+                                <iframe src="https://drive.google.com/file/d/19OLjkhhI03dDLkqk0tYwjEMHUbWiYzjq/preview" class="w-full h-full border-0" allow="autoplay" title="פרוטוקול מדרג 1"></iframe>
                             </div>
                         </div>
                     </div>
 
-                    <div class="glass-panel p-5 md:p-6 rounded-xl shadow-sm">
+                    <div class="glass-panel p-5 md:p-6 rounded-xl shadow-sm flex flex-col h-full">
                         <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 border-b border-gray-100 pb-2 text-mada-dark flex items-center gap-2"><span>🗓️</span> ימי תרגול</h3>
-                        <div class="mb-4">
-                            <p class="text-sm md:text-base text-gray-600">מינימום יום אחד בחודש. חובה להגשה לבחינה! (עד 10 ימים נספרים במניין המשמרות).</p>
-                            <a href="https://drive.google.com/file/d/1WudWeWAiyR-qA2OxxliwK5INilmHVpzq/view?usp=sharing" target="_blank" class="mt-2 inline-flex items-center gap-2 text-sm text-mada-red hover:text-mada-dark font-medium transition-colors">
+                        <div class="flex-1 min-h-0">
+                            <p class="text-sm md:text-base text-gray-600 mb-3">מינימום יום אחד בחודש. חובה להגשה לבחינה! (עד 10 ימים נספרים במניין המשמרות).</p>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-100 shadow-sm">
+                                    <span class="bg-blue-100 text-blue-800 rounded-full w-7 h-7 flex flex-shrink-0 items-center justify-center text-sm font-bold">1</span>
+                                    <span class="font-medium text-sm md:text-base text-gray-700">מבחן עיוני (פרוטוקולים והבנה קלינית)</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-100 shadow-sm">
+                                    <span class="bg-blue-100 text-blue-800 rounded-full w-7 h-7 flex flex-shrink-0 items-center justify-center text-sm font-bold">2</span>
+                                    <span class="font-medium text-sm md:text-base text-gray-700">דיון מונחה על סיפור מקרה אמיתי</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-100 shadow-sm">
+                                    <span class="bg-blue-100 text-blue-800 rounded-full w-7 h-7 flex flex-shrink-0 items-center justify-center text-sm font-bold">3</span>
+                                    <span class="font-medium text-sm md:text-base text-gray-700">שני תרחישי סימולציה מעשיים</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-100 shadow-sm">
+                                    <span class="bg-blue-100 text-blue-800 rounded-full w-7 h-7 flex flex-shrink-0 items-center justify-center text-sm font-bold">4</span>
+                                    <span class="font-medium text-sm md:text-base text-gray-700">הרצאת עמיתים בנושא שתבחרו (5-10 דק')</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-gray-100 flex-shrink-0">
+                            <a href="https://drive.google.com/file/d/1WudWeWAiyR-qA2OxxliwK5INilmHVpzq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-mada-red hover:text-mada-dark font-medium transition-colors mb-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                                 </svg>
                                 רשימת נושאים לפרזנטציה (מסך מלא)
                             </a>
-                        </div>
-                        
-                        <div class="space-y-2.5 mb-4">
-                            <div class="flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-100 shadow-sm">
-                                <span class="bg-blue-100 text-blue-800 rounded-full w-7 h-7 flex flex-shrink-0 items-center justify-center text-sm font-bold">1</span>
-                                <span class="font-medium text-sm md:text-base text-gray-700">מבחן עיוני (פרוטוקולים והבנה קלינית)</span>
+                            <div class="w-full h-[280px] md:h-[300px] rounded-lg overflow-hidden border border-gray-200 shadow-inner bg-gray-50">
+                                <iframe src="https://drive.google.com/file/d/1WudWeWAiyR-qA2OxxliwK5INilmHVpzq/preview" class="w-full h-full border-0" allow="autoplay" title="רשימת נושאים לפרזנטציה"></iframe>
                             </div>
-                            <div class="flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-100 shadow-sm">
-                                <span class="bg-blue-100 text-blue-800 rounded-full w-7 h-7 flex flex-shrink-0 items-center justify-center text-sm font-bold">2</span>
-                                <span class="font-medium text-sm md:text-base text-gray-700">דיון מונחה על סיפור מקרה אמיתי</span>
-                            </div>
-                            <div class="flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-100 shadow-sm">
-                                <span class="bg-blue-100 text-blue-800 rounded-full w-7 h-7 flex flex-shrink-0 items-center justify-center text-sm font-bold">3</span>
-                                <span class="font-medium text-sm md:text-base text-gray-700">שני תרחישי סימולציה מעשיים</span>
-                            </div>
-                            <div class="flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-100 shadow-sm">
-                                <span class="bg-blue-100 text-blue-800 rounded-full w-7 h-7 flex flex-shrink-0 items-center justify-center text-sm font-bold">4</span>
-                                <span class="font-medium text-sm md:text-base text-gray-700">הרצאת עמיתים בנושא שתבחרו (5-10 דק')</span>
-                            </div>
-                        </div>
-
-                        <!-- Topics PDF Iframe (integrated in explanation area) -->
-                        <div class="w-full h-[300px] rounded-lg overflow-hidden border border-gray-200 shadow-inner bg-gray-50 mt-4">
-                            <iframe src="https://drive.google.com/file/d/1WudWeWAiyR-qA2OxxliwK5INilmHVpzq/preview" class="w-full h-full border-0" allow="autoplay"></iframe>
                         </div>
                     </div>
                 </div>
