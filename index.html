@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>מדריך אינטראקטיבי: השתלמות פראמדיקים שלב ג׳ - מד"א</title>
-    <link rel="icon" href="assets/mda-logo.png" type="image/png">
-    <link rel="apple-touch-icon" href="assets/mda-logo.png">
-    <meta name="theme-color" content="#E3000F">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -114,41 +111,6 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #A0AEC0; 
         }
-
-        .mda-logo-wrap {
-            background: #0d0d0d;
-            border-radius: 0.5rem;
-            padding: 0.3rem 0.55rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 0;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-        }
-        .mda-logo-img {
-            display: block;
-            object-fit: contain;
-        }
-        .mda-logo-wrap--sidebar .mda-logo-img {
-            width: 10.5rem;
-            height: auto;
-            max-height: 3rem;
-        }
-        .mda-logo-wrap--header .mda-logo-img {
-            height: 1.65rem;
-            width: auto;
-            max-width: 5rem;
-        }
-        .mda-logo-wrap--intro .mda-logo-img {
-            height: 2.35rem;
-            width: auto;
-            max-width: 7.5rem;
-        }
-        .mda-logo-wrap--footer .mda-logo-img {
-            height: 2.75rem;
-            width: auto;
-            max-width: 9.5rem;
-        }
     </style>
 </head>
 <body class="font-sans antialiased h-screen flex overflow-hidden border-t-4 border-t-mada-red">
@@ -156,9 +118,7 @@
     <aside class="hidden md:flex w-64 bg-white border-l border-gray-200 flex-col justify-between relative z-30 h-full shadow-none" id="desktopSidebar">
         <div class="overflow-y-auto h-full flex flex-col">
             <div class="p-6 border-b border-gray-100 text-center flex flex-col items-center">
-                <div class="mda-logo-wrap mada-logo-wrap--sidebar mb-3" aria-hidden="true">
-                    <img src="assets/mda-logo.png" alt="" class="mda-logo-img" />
-                </div>
+                <img src="assets/mada-logo.png" alt="מגן דוד אדום" class="w-full max-w-[200px] h-auto object-contain mb-3 mx-auto">
                 <h1 class="text-xl font-bold text-mada-dark">השתלמות שלב ג׳</h1>
                 <p class="text-sm text-gray-500 mt-1 font-medium">מרחב לכיש - מדריך למשתלם</p>
             </div>
@@ -230,23 +190,15 @@
                     </button>
                 </div>
             </div>
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="mda-logo-wrap mada-logo-wrap--header shrink-0" aria-hidden="true">
-                    <img src="assets/mda-logo.png" alt="" class="mda-logo-img" />
-                </div>
-                <h1 class="text-base font-bold text-mada-dark truncate">שלב ג׳ - לכיש</h1>
+            <div class="flex items-center gap-2.5">
+                <img src="assets/mada-logo.png" alt="מגן דוד אדום" class="h-9 w-auto max-w-[110px] object-contain shrink-0" width="110" height="36">
+                <h1 class="text-base font-bold text-mada-dark leading-tight">שלב ג׳ - לכיש</h1>
             </div>
         </header>
 
         <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 relative scroll-smooth w-full bg-[#F7FAFC]" id="mainContent">
             <section id="intro" class="section-container active max-w-4xl mx-auto">
                 <div class="glass-panel p-5 md:p-8 rounded-2xl mb-8 border-t-4 border-t-mada-red">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-5 border-b border-gray-100">
-                        <div class="mda-logo-wrap mada-logo-wrap--intro" aria-hidden="true">
-                            <img src="assets/mda-logo.png" alt="" class="mda-logo-img" />
-                        </div>
-                        <p class="text-xs sm:text-sm text-gray-500 font-medium">מגן דוד אדום · מרחב לכיש · שלב ג׳</p>
-                    </div>
                     <h2 class="text-2xl md:text-3xl font-bold mb-4 flex items-center gap-3"><span class="text-3xl md:text-4xl">👋</span> ברוכים הבאים לשלב ג׳</h2>
                     <p class="text-base md:text-lg text-gray-700 leading-relaxed mb-6">
                         חלק זה מציג את מטרת ההשתלמות ואת בעלי התפקידים שילוו אתכם. כאן תבינו למי עליכם לפנות בכל סוג של בעיה. שלב ג' הוא שלב בו אתם מתחילים לקחת אחריות מקצועית על מקרים אמיתיים בתוך צוותים מבצעיים.
@@ -757,9 +709,7 @@
 
             <!-- Main Footer Area -->
             <footer class="mt-8 mb-4 pt-8 border-t border-gray-200 text-center text-gray-500 text-sm flex flex-col items-center justify-center">
-                <div class="mda-logo-wrap mada-logo-wrap--footer mb-4">
-                    <img src="assets/mda-logo.png" alt="מגן דוד אדום בישראל — ארגון ההצלה הלאומי" class="mda-logo-img" />
-                </div>
+                <img src="assets/mada-logo.png" alt="מגן דוד אדום" class="h-12 max-w-[200px] w-full object-contain mb-4 mx-auto opacity-90 hover:opacity-100 transition-opacity">
                 <p class="text-xs text-gray-400 mb-1">המערכת פותחה ע"י <strong class="text-mada-dark">היחידה להדרכה מקוונת במד"א</strong></p>
                 <p class="text-xs text-gray-400">© כל הזכויות שמורות למגן דוד אדום בישראל</p>
             </footer>
