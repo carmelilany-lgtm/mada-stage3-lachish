@@ -1,0 +1,260 @@
+<script>
+        // --- Navigation Logic ---
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileDropdown = document.getElementById('mobileDropdown');
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section-container');
+        const mainContent = document.getElementById('mainContent');
+
+        function toggleMobileMenu() {
+            mobileDropdown.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close dropdown when clicking anywhere else
+        document.addEventListener('click', (e) => {
+            if (menuBtn && mobileDropdown) {
+                if (!menuBtn.contains(e.target) && !mobileDropdown.contains(e.target)) {
+                    mobileDropdown.classList.add('hidden');
+                }
+            }
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const targetId = item.getAttribute('data-target');
+                
+                // Sync active state on ALL nav-items (both desktop and mobile)
+                navItems.forEach(nav => {
+                    if (nav.getAttribute('data-target') === targetId) {
+                        nav.classList.add('active');
+                    } else {
+                        nav.classList.remove('active');
+                    }
+                });
+
+                // Show target section
+                sections.forEach(sec => sec.classList.remove('active'));
+                document.getElementById(targetId).classList.add('active');
+
+                // Close mobile dropdown if open
+                if (!mobileDropdown.classList.contains('hidden')) {
+                    mobileDropdown.classList.add('hidden');
+                }
+                
+                mainContent.scrollTo(0, 0);
+            });
+        });
+
+        // --- Accordion Logic ---
+        function toggleAccordion(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('.accordion-icon');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.remove('open');
+            } else {
+                // close all others first
+                document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+                document.querySelectorAll('.accordion-icon').forEach(i => i.classList.remove('open'));
+                
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        // --- Checklist Logic ---
+        const checklistData = [
+            "מכנסי מד״א תקניים",
+            "חולצת חובש/בכיר",
+            "ג'קט מד״א או חלק כהה",
+            "נעליים סגורות מבצעיות",
+            "גומיות לשיער (חובה לאסוף)",
+            "כפפות צמודות בכיס",
+            "פנקס ועט למשוב",
+            "שיבוץ כ״משתלם״ בטאבלט"
+        ];
+        
+        const checklistContainer = document.getElementById('uniformChecklist');
+        checklistData.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'checklist-item p-3 rounded-lg border border-gray-200 bg-white flex items-center gap-3 transition-all user-select-none hover:shadow-sm';
+            div.innerHTML = `
+                <div class="w-6 h-6 rounded border-2 border-gray-300 flex flex-shrink-0 items-center justify-center text-white check-icon transition-colors"></div>
+                <span class="font-medium text-sm md:text-base text-gray-700">${item}</span>
+            `;
+            div.addEventListener('click', function() {
+                this.classList.toggle('checked');
+                const icon = this.querySelector('.check-icon');
+                if(this.classList.contains('checked')) {
+                    icon.classList.replace('border-gray-300', 'border-green-500');
+                    icon.classList.add('bg-green-500');
+                    icon.innerHTML = '✓';
+                } else {
+                    icon.classList.replace('border-green-500', 'border-gray-300');
+                    icon.classList.remove('bg-green-500');
+                    icon.innerHTML = '';
+                }
+            });
+            checklistContainer.appendChild(div);
+        });
+
+        // --- Chart & Stages Logic ---
+        const stagesData = [
+            { 
+                id: 1, 
+                label: 'שלב 1', 
+                count: 20, 
+                color: '#3B82F6', 
+                icon: '🩺',
+                title: 'שלב 1 (משמרות 0-20)',
+                focus: 'ביצוע ABC ובניית בסיס קליני',
+                list: [
+                    'לא צופים מהצד! חלק פעיל מהצוות מהרגע הראשון.',
+                    'חיזוק הסתכלות קלינית וזיהוי מצבים מסכני חיים.',
+                    'הכרת האט"ן ופעולות בסיסיות מדויקות.',
+                    'מילוי טפסים רפואיים ושיחות מוקד.'
+                ],
+                alert: '<strong>שימו לב:</strong> סביב משמרת 10 יתקיים מבחן היכרות אט"ן וציוד. חובה לעדכן את החונכת! <br><a href="https://drive.google.com/file/d/1WudWeWAiyR-qA2OxxliwK5INilmHVpzq/view?usp=sharing" target="_blank" class="underline text-blue-700">לרשימת נושאים לפרזנטציה בימי תרגול</a>',
+                alertColor: 'bg-blue-50/80 text-blue-800 border border-blue-200'
+            },
+            { 
+                id: 2, 
+                label: 'שלב 2', 
+                count: 20, 
+                color: '#10B981',
+                icon: '💬',
+                title: 'שלב 2 (משמרות 20-40)',
+                focus: 'אנמנזה, תקשורת ואיסוף מידע',
+                list: [
+                    'הצגה עצמית, דיבור בגובה העיניים מול מטופל ומשפחה.',
+                    'לקיחת אנמנזה מעמיקה מהסביבה והמטופל.',
+                    'חיפוש מסמכים רפואיים רלוונטיים.',
+                    'שיקוף המצב והקו הטיפולי למטופל.'
+                ],
+                alert: '<strong>גבול דק:</strong> שלב זה אינו כולל ניהול צוות או חלוקת משימות. המיקוד הוא בתקשורת.',
+                alertColor: 'bg-green-50/80 text-green-800 border border-green-200'
+            },
+            { 
+                id: 3, 
+                label: 'שלב 3', 
+                count: 20, 
+                color: '#F59E0B',
+                icon: '🚑',
+                title: 'שלב 3 (משמרות 40-60)',
+                focus: 'ניהול מקרים לא דחופים',
+                list: [
+                    'ניהול תהליך: מגישה הראשונית ועד דיווח ושינוע.',
+                    'חלוקת תפקידים בתוך הצוות (במסגרת סמכויות).',
+                    'סיום אירוע מסודר: השלמת ציוד והחזרת לכשירות.',
+                    'תיאום ציפיות מחמיר בדרך (מה אם יהפוך לדחוף?).'
+                ],
+                alert: 'ההגדרה ל"דחוף" סובייקטיבית. שאלו את הפראמדיק בדרך איך הוא מצפה שתנהלו במקרה שהתמונה משתנה פתאום.',
+                alertColor: 'bg-yellow-50/80 text-yellow-800 border border-yellow-200'
+            },
+            { 
+                id: 4, 
+                label: 'שלב 4', 
+                count: 40,
+                color: '#E3000F',
+                icon: '👑',
+                title: 'שלב 4 (משמרות 60-100+)',
+                focus: 'ניהול מקרים מלא ועצמאי',
+                list: [
+                    'הניהול עובר אליכם מקצה לקצה.',
+                    'ראייה כפראמדיק - האידיאל: פראמדיק חונך לא מתערב.',
+                    'התמודדות WITH מקרים "אפורים" והחלטות מבוססות.',
+                    'גם במקרה לא מוכר - היצמדות לבסיס (ABC, אנמנזה).'
+                ],
+                alert: '<strong>חובה:</strong> לעדכן את אליסה כל 20 משמרות! התקדמות בין שלבים תלויה באישור חונכת ומשובים.',
+                alertColor: 'bg-red-50/80 text-red-800 border border-red-200'
+            }
+        ];
+
+        const ctx = document.getElementById('stagesChart').getContext('2d');
+        Chart.defaults.font.family = "'Rubik', sans-serif";
+
+        const stagesChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: stagesData.map(s => s.label),
+                datasets: [{
+                    data: stagesData.map(s => s.count),
+                    backgroundColor: stagesData.map(s => s.color),
+                    borderWidth: 3,
+                    borderColor: '#ffffff',
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: window.innerWidth < 768 ? '55%' : '65%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        rtl: true,
+                        labels: { 
+                            font: { size: window.innerWidth < 768 ? 12 : 14 },
+                            boxWidth: window.innerWidth < 768 ? 12 : 40,
+                            padding: 10
+                        }
+                    },
+                    tooltip: {
+                        rtl: true,
+                        titleFont: { size: 16, family: 'Rubik' },
+                        bodyFont: { size: 14, family: 'Rubik' },
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) { return ` ${context.raw} משמרות (מינימום)`; }
+                        }
+                    }
+                },
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        updateStageDetails(stagesData[index]);
+                        
+                        // Scroll to details on mobile
+                        if(window.innerWidth < 1024) {
+                            setTimeout(() => {
+                                document.getElementById('stageDetailsCard').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+                            }, 100);
+                        }
+                    }
+                }
+            }
+        });
+
+        function updateStageDetails(data) {
+            document.getElementById('stagePlaceholder').classList.add('hidden');
+            const content = document.getElementById('stageContent');
+            const card = document.getElementById('stageDetailsCard');
+            
+            content.classList.remove('hidden');
+            card.style.borderColor = data.color;
+            document.getElementById('stageTitle').style.color = data.color;
+            document.getElementById('stageIcon').innerText = data.icon;
+            document.getElementById('stageTitle').innerText = data.title;
+            document.getElementById('stageFocus').innerText = data.focus;
+            
+            const listEl = document.getElementById('stageList');
+            listEl.innerHTML = '';
+            data.list.forEach(item => {
+                const li = document.createElement('li');
+                li.innerText = item;
+                listEl.appendChild(li);
+            });
+
+            const alertEl = document.getElementById('stageAlert');
+            if (data.alert) {
+                alertEl.className = `mt-6 md:mt-8 p-4 rounded-lg flex items-start gap-3 font-medium ${data.alertColor} border`;
+                alertEl.innerHTML = `<span class="text-xl md:text-2xl mt-0.5">ℹ️</span> <div class="text-sm md:text-base">${data.alert}</div>`;
+                alertEl.classList.remove('hidden');
+            } else {
+                alertEl.classList.add('hidden');
+            }
+        }
+    </script>
