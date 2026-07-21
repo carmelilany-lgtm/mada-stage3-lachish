@@ -84,7 +84,7 @@ module.exports = async function handler(req, res) {
   if (!meta.ok || !meta.data?.sha) {
     return res.status(502).json({
       ok: false,
-      error: 'לא ניתן לקרוא את הקובץ מ-GitHub',
+      error: 'לא ניתן לקרוא את קובץ האתר כרגע',
       details: meta.data?.message || meta.status,
     });
   }
@@ -108,7 +108,7 @@ module.exports = async function handler(req, res) {
   if (!put.ok) {
     return res.status(502).json({
       ok: false,
-      error: 'שמירה ל-GitHub נכשלה',
+      error: 'השמירה נכשלה — נסו שוב',
       details: put.data?.message || put.status,
     });
   }
