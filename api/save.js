@@ -1,0 +1,121 @@
+const crypto = require('crypto');
+
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a ?? ''), 'utf8');
+  const bufB = Buffer.from(String(b ?? ''), 'utf8');
+  if (bufA.length !== bufB.length) {
+    crypto.timingSafeEqual(bufA, bufA);
+    return false;
+  }
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function getRepoConfig() {
+  const owner = process.env.GITHUB_OWNER || 'carmelilany-lgtm';
+  const repo = process.env.GITHUB_REPO || 'mada-stage3-lachish';
+  const branch = process.env.GITHUB_BRANCH || 'main';
+  const token = process.env.GITHUB_TOKEN;
+  return { owner, repo, branch, token };
+}
+
+async function githubFetch(path, token, options = {}) {
+  const res = await fetch(`https://api.github.com${path}`, {
+    ...options,
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'mada-stage3-admin',
+      ...(options.headers || {}),
+    },
+  });
+  const text = await res.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = { raw: text };
+  }
+  return { ok: res.ok, status: res.status, data };
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ ok: false, error: 'Method not allowed' });
+  }
+
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!expected) {
+    return res.status(500).json({ ok: false, error: 'ADMIN_PASSWORD לא מוגדר בשרת' });
+  }
+
+  const { password, html, message } = req.body || {};
+  if (!safeEqual(password, expected)) {
+    return res.status(401).json({ ok: false, error: 'סיסמה שגויה' });
+  }
+
+  if (typeof html !== 'string' || html.length < 100) {
+    return res.status(400).json({ ok: false, error: 'תוכן HTML חסר או לא תקין' });
+  }
+
+  if (html.length > 2_000_000) {
+    return res.status(400).json({ ok: false, error: 'הקובץ גדול מדי' });
+  }
+
+  const { owner, repo, branch, token } = getRepoConfig();
+  if (!token) {
+    return res.status(500).json({ ok: false, error: 'GITHUB_TOKEN לא מוגדר בשרת' });
+  }
+
+  const filePath = 'index.html';
+  const meta = await githubFetch(
+    `/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}`,
+    token
+  );
+
+  if (!meta.ok || !meta.data?.sha) {
+    return res.status(502).json({
+      ok: false,
+      error: 'לא ניתן לקרוא את הקובץ מ-GitHub',
+      details: meta.data?.message || meta.status,
+    });
+  }
+
+  const commitMessage =
+    (typeof message === 'string' && message.trim()) ||
+    `עדכון תוכן מהעורך (${new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' })})`;
+
+  const contentBase64 = Buffer.from(html, 'utf8').toString('base64');
+  const put = await githubFetch(`/repos/${owner}/${repo}/contents/${filePath}`, token, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: commitMessage,
+      content: contentBase64,
+      sha: meta.data.sha,
+      branch,
+    }),
+  });
+
+  if (!put.ok) {
+    return res.status(502).json({
+      ok: false,
+      error: 'שמירה ל-GitHub נכשלה',
+      details: put.data?.message || put.status,
+    });
+  }
+
+  return res.status(200).json({
+    ok: true,
+    commit: put.data?.commit?.sha || null,
+    htmlUrl: put.data?.commit?.html_url || null,
+  });
+};

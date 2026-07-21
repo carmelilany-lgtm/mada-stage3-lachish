@@ -111,6 +111,21 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #A0AEC0; 
         }
+
+        /* Admin editor */
+        body.admin-editing [data-admin-editable] {
+            outline: 2px dashed rgba(227, 0, 15, 0.35);
+            outline-offset: 3px;
+            cursor: text;
+            border-radius: 4px;
+        }
+        body.admin-editing [data-admin-editable]:focus {
+            outline: 2px solid #E3000F;
+            background-color: rgba(254, 215, 215, 0.35);
+        }
+        #adminFab, #adminToolbar, #adminLoginModal {
+            font-family: 'Rubik', sans-serif;
+        }
     </style>
 </head>
 <body class="font-sans antialiased h-screen flex overflow-hidden border-t-4 border-t-mada-red">
@@ -976,6 +991,280 @@
                 alertEl.classList.add('hidden');
             }
         }
+    </script>
+
+    <!-- Admin editor UI -->
+    <button type="button" id="adminFab" data-admin-ui title="עריכת תוכן"
+        class="fixed bottom-4 left-4 z-[100] w-11 h-11 rounded-full bg-mada-dark text-white shadow-lg hover:bg-mada-red transition-colors flex items-center justify-center border border-white/20"
+        aria-label="עריכת תוכן">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+        </svg>
+    </button>
+
+    <div id="adminToolbar" data-admin-ui class="hidden fixed bottom-4 left-4 right-4 md:right-auto md:min-w-[320px] z-[100] bg-white border border-gray-200 shadow-xl rounded-2xl p-3 flex flex-wrap items-center gap-2">
+        <span class="text-sm font-bold text-mada-dark px-1">מצב עריכה</span>
+        <button type="button" id="adminSaveBtn" class="bg-mada-red hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">שמירה ל-Git</button>
+        <button type="button" id="adminCancelBtn" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium px-4 py-2 rounded-lg transition-colors">ביטול</button>
+        <button type="button" id="adminLogoutBtn" class="text-sm text-gray-500 hover:text-mada-red px-2 py-2 transition-colors">יציאה</button>
+        <span id="adminStatus" class="text-xs text-gray-500 w-full md:w-auto md:mr-auto"></span>
+    </div>
+
+    <div id="adminLoginModal" data-admin-ui class="hidden fixed inset-0 z-[110] bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-gray-100" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+            <h2 id="adminLoginTitle" class="text-xl font-bold text-mada-dark mb-1">כניסת עריכה</h2>
+            <p class="text-sm text-gray-500 mb-5">הזינו סיסמת מנהל כדי לערוך טקסטים ולשמור ל-GitHub.</p>
+            <label for="adminPasswordInput" class="block text-sm font-medium text-gray-700 mb-1.5">סיסמה</label>
+            <input id="adminPasswordInput" type="password" autocomplete="current-password"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2.5 mb-3 focus:outline-none focus:ring-2 focus:ring-mada-red/40 focus:border-mada-red"
+                placeholder="••••••••">
+            <p id="adminLoginError" class="hidden text-sm text-red-600 mb-3"></p>
+            <div class="flex gap-2 justify-end">
+                <button type="button" id="adminLoginCancel" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors">ביטול</button>
+                <button type="button" id="adminLoginSubmit" class="px-4 py-2 rounded-lg text-sm font-medium bg-mada-dark text-white hover:bg-mada-red transition-colors">כניסה</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const PASS_KEY = 'madaAdminPass';
+            const EDITABLE_SELECTOR = [
+                'h1', 'h2', 'h3', 'h4', 'p', 'li', 'label',
+                '.nav-item',
+                '#desktopSidebar p',
+                '#desktopSidebar .font-medium',
+                'a span.font-bold',
+                'footer p'
+            ].join(', ');
+
+            const fab = document.getElementById('adminFab');
+            const toolbar = document.getElementById('adminToolbar');
+            const modal = document.getElementById('adminLoginModal');
+            const passwordInput = document.getElementById('adminPasswordInput');
+            const loginError = document.getElementById('adminLoginError');
+            const statusEl = document.getElementById('adminStatus');
+
+            let editing = false;
+            let snapshotHtml = null;
+
+            function setStatus(text, isError) {
+                statusEl.textContent = text || '';
+                statusEl.className = 'text-xs w-full md:w-auto md:mr-auto ' + (isError ? 'text-red-600' : 'text-gray-500');
+            }
+
+            function getPassword() {
+                return sessionStorage.getItem(PASS_KEY) || '';
+            }
+
+            function setPassword(value) {
+                if (value) sessionStorage.setItem(PASS_KEY, value);
+                else sessionStorage.removeItem(PASS_KEY);
+            }
+
+            function openModal() {
+                loginError.classList.add('hidden');
+                passwordInput.value = '';
+                modal.classList.remove('hidden');
+                setTimeout(() => passwordInput.focus(), 50);
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+            }
+
+            function isInsideAdminUi(el) {
+                return !!(el && el.closest && el.closest('[data-admin-ui]'));
+            }
+
+            function markEditables(on) {
+                document.querySelectorAll('[data-admin-editable]').forEach((el) => {
+                    el.removeAttribute('contenteditable');
+                    el.removeAttribute('data-admin-editable');
+                });
+
+                if (!on) return;
+
+                document.querySelectorAll(EDITABLE_SELECTOR).forEach((el) => {
+                    if (isInsideAdminUi(el)) return;
+                    if (el.closest('script') || el.closest('style')) return;
+                    if (el.id === 'uniformChecklist' || el.closest('#uniformChecklist')) return;
+                    if (el.closest('#stageContent') && el.closest('#stageList')) return;
+                    el.setAttribute('contenteditable', 'true');
+                    el.setAttribute('data-admin-editable', '1');
+                    el.setAttribute('spellcheck', 'true');
+                });
+            }
+
+            function enterEditMode() {
+                if (editing) return;
+                snapshotHtml = document.documentElement.outerHTML;
+                editing = true;
+                document.body.classList.add('admin-editing');
+                markEditables(true);
+                fab.classList.add('hidden');
+                toolbar.classList.remove('hidden');
+                setStatus('לחצו על טקסט כדי לערוך, ואז שמירה');
+            }
+
+            function exitEditMode(restore) {
+                markEditables(false);
+                document.body.classList.remove('admin-editing');
+                toolbar.classList.add('hidden');
+                fab.classList.remove('hidden');
+                editing = false;
+                setStatus('');
+
+                if (restore && snapshotHtml) {
+                    location.reload();
+                    return;
+                }
+                snapshotHtml = null;
+            }
+
+            function prepareHtmlForSave() {
+                const clone = document.documentElement.cloneNode(true);
+
+                const fabClone = clone.querySelector('#adminFab');
+                const toolbarClone = clone.querySelector('#adminToolbar');
+                const modalClone = clone.querySelector('#adminLoginModal');
+                if (fabClone) fabClone.classList.remove('hidden');
+                if (toolbarClone) toolbarClone.classList.add('hidden');
+                if (modalClone) modalClone.classList.add('hidden');
+
+                const statusClone = clone.querySelector('#adminStatus');
+                if (statusClone) {
+                    statusClone.textContent = '';
+                    statusClone.className = 'text-xs text-gray-500 w-full md:w-auto md:mr-auto';
+                }
+
+                clone.querySelectorAll('[contenteditable], [data-admin-editable]').forEach((el) => {
+                    el.removeAttribute('contenteditable');
+                    el.removeAttribute('data-admin-editable');
+                    el.removeAttribute('spellcheck');
+                });
+
+                clone.querySelector('body')?.classList.remove('admin-editing');
+
+                const checklist = clone.querySelector('#uniformChecklist');
+                if (checklist) checklist.innerHTML = '';
+
+                const placeholder = clone.querySelector('#stagePlaceholder');
+                const stageContent = clone.querySelector('#stageContent');
+                const stageAlert = clone.querySelector('#stageAlert');
+                const stageList = clone.querySelector('#stageList');
+                if (placeholder) placeholder.classList.remove('hidden');
+                if (stageContent) stageContent.classList.add('hidden');
+                if (stageAlert) {
+                    stageAlert.classList.add('hidden');
+                    stageAlert.innerHTML = '';
+                }
+                if (stageList) stageList.innerHTML = '';
+
+                // Drop ephemeral chart.js injected styles if any — keep page scripts intact
+                return '<!DOCTYPE html>\n' + clone.outerHTML;
+            }
+
+            async function login() {
+                const password = passwordInput.value;
+                loginError.classList.add('hidden');
+                if (!password) {
+                    loginError.textContent = 'נא להזין סיסמה';
+                    loginError.classList.remove('hidden');
+                    return;
+                }
+
+                try {
+                    const res = await fetch('/api/auth', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password }),
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) {
+                        loginError.textContent = data.error || 'סיסמה שגויה';
+                        loginError.classList.remove('hidden');
+                        return;
+                    }
+                    setPassword(password);
+                    closeModal();
+                    enterEditMode();
+                } catch (err) {
+                    loginError.textContent = 'שגיאת רשת — בדקו שהאתר רץ על Vercel עם API';
+                    loginError.classList.remove('hidden');
+                }
+            }
+
+            async function save() {
+                const password = getPassword();
+                if (!password) {
+                    openModal();
+                    return;
+                }
+
+                const saveBtn = document.getElementById('adminSaveBtn');
+                saveBtn.disabled = true;
+                setStatus('שומר ל-GitHub...');
+
+                try {
+                    const html = prepareHtmlForSave();
+                    const res = await fetch('/api/save', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            password,
+                            html,
+                            message: 'עדכון תוכן מהעורך באתר',
+                        }),
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) {
+                        setStatus(data.error || 'השמירה נכשלה', true);
+                        saveBtn.disabled = false;
+                        if (res.status === 401) {
+                            setPassword('');
+                            openModal();
+                        }
+                        return;
+                    }
+                    setStatus('נשמר! Vercel יפרוס מחדש בעוד כדקה');
+                    snapshotHtml = null;
+                    setTimeout(() => {
+                        markEditables(false);
+                        document.body.classList.remove('admin-editing');
+                        toolbar.classList.add('hidden');
+                        fab.classList.remove('hidden');
+                        editing = false;
+                        location.reload();
+                    }, 1800);
+                } catch (err) {
+                    setStatus('שגיאת רשת בשמירה', true);
+                    saveBtn.disabled = false;
+                }
+            }
+
+            fab.addEventListener('click', () => {
+                if (getPassword()) enterEditMode();
+                else openModal();
+            });
+
+            document.getElementById('adminLoginSubmit').addEventListener('click', login);
+            document.getElementById('adminLoginCancel').addEventListener('click', closeModal);
+            passwordInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') login();
+                if (e.key === 'Escape') closeModal();
+            });
+            document.getElementById('adminSaveBtn').addEventListener('click', save);
+            document.getElementById('adminCancelBtn').addEventListener('click', () => exitEditMode(true));
+            document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+                setPassword('');
+                exitEditMode(true);
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+        })();
     </script>
 </body>
 </html>
