@@ -7,9 +7,9 @@
 | עמוד | כתובת |
 |---|---|
 | מדריך כללי | https://mada-stage3.vercel.app/ |
-| מתנדבי לכיש | https://mada-stage3.vercel.app/lachish |
+| משתלמי לכיש | https://mada-stage3.vercel.app/lachish |
 
-מהאתר הכללי: כפתור **מתנדבי לכיש? לחצו כאן** בתפריט.
+מהאתר הכללי: כפתור **משתלמי לכיש? לחצו כאן** בתפריט.
 
 ## פריסה ל-Vercel דרך GitHub
 
