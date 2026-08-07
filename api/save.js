@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'ADMIN_PASSWORD לא מוגדר בשרת' });
   }
 
-  const { password, html, message } = req.body || {};
+  const { password, html, message, file } = req.body || {};
   if (!safeEqual(password, expected)) {
     return res.status(401).json({ ok: false, error: 'סיסמה שגויה' });
   }
@@ -75,7 +75,8 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'GITHUB_TOKEN לא מוגדר בשרת' });
   }
 
-  const filePath = 'index.html';
+  const allowedFiles = new Set(['index.html', 'lachish/index.html']);
+  const filePath = allowedFiles.has(file) ? file : 'index.html';
   const meta = await githubFetch(
     `/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}`,
     token
